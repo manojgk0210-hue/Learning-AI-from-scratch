@@ -16,6 +16,9 @@ Welcome to Day 01 of my **Learning AI from Scratch** series. In this project, I 
 - A free Gemini API key from [Google AI Studio](https://aistudio.google.com/)
 - Git Bash or another terminal (these instructions use Git Bash on Windows)
 - Postman (optional, for API testing)
+## Screenshot
+
+![Chatbot running in the terminal](Build Your First AI Chat with API.png)
 
 ## Project Structure
 
