@@ -17,8 +17,7 @@ Welcome to Day 01 of my **Learning AI from Scratch** series. In this project, I 
 - Git Bash or another terminal (these instructions use Git Bash on Windows)
 - Postman (optional, for API testing)
 ## Screenshot
-
-![Chatbot running in the terminal](Build Your First AI Chat with API.png)
+![Chatbot running in the terminal](https://github.com/manojgk0210-hue/Learning-AI-from-scratch/raw/main/Day-01/Build%20Your%20First%20AI%20Chat%20with%20API.png)
 
 ## Project Structure
 
