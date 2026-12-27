@@ -105,7 +105,7 @@ AI: The image shows a terminal window running a Python chatbot...
 Use quotes around the path if it contains spaces:
 
 ```
-/image "image/my screenshot.png" what is this?
+/image image/screenshot.png describe what this image shows
 ```
 
 ## Key Concepts
