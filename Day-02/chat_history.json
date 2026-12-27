@@ -1,0 +1,18 @@
+[
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "[image: screenshot.png] describe what this image shows"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "This image shows a **\"Page Not Found\" error** on the Oracle Cloud website. \n\nIt's like walking to a room in a building, but the door is missing!\n\n**Example:**\n* You look for room **101**, but it doesn't exist."
+      }
+    ]
+  }
+]
