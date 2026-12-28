@@ -11,7 +11,55 @@
     "role": "model",
     "parts": [
       {
-        "text": "This image shows a **\"Page Not Found\" error** on the Oracle Cloud website. \n\nIt's like walking to a room in a building, but the door is missing!\n\n**Example:**\n* You look for room **101**, but it doesn't exist."
+        "text": "This is a standard **\"Page Not Found\"** error message from Oracle Cloud. \n\nIt means the web link you clicked doesn't exist, was typed incorrectly, or was moved.\n\n**Example:** \nLike going to a library aisle for a book, but the shelf is empty!"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "[image: screenshot.png] describe what this image shows"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "This is the actual image of that Oracle Cloud \"Page Not Found\" error! \n\nIt shows an icon of a blue cloud with a yellow warning triangle, and a message saying the page isn't there, along with links to go back. \n\n**Example:** \nLike a \"Wrong Turn\" sign on a road."
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "eler"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "It looks like a typo! Did you mean \"hello\"? \n\nHow can I help you today?\n\n**Example:** \n\"Hello!\" 👋"
+      }
+    ]
+  },
+  {
+    "role": "user",
+    "parts": [
+      {
+        "text": "[image: screenshot.png] describe what this image shows"
+      }
+    ]
+  },
+  {
+    "role": "model",
+    "parts": [
+      {
+        "text": "This image shows an Oracle Cloud error page. It has a blue cloud icon with a yellow warning sign, and a message saying \"We're sorry, the page you requested was not found.\"\n\n**Example:**\nLike a locked door."
       }
     ]
   }
