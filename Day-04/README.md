@@ -135,7 +135,7 @@ embedding map.
 ``` md
 ## Project Screenshot
 
-![Day 04 - 3D Embedding Map](./1229.png)
+![Day 04 - 3D Embedding Map](https://raw.githubusercontent.com/manojgk0210-hue/Learning-AI-from-scratch/refs/heads/main/Day-04/1229.png)
 ```
 
 Replace the example path above with the actual screenshot path in your
