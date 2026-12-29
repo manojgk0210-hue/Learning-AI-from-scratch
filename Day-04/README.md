@@ -133,9 +133,9 @@ Add screenshots or a short demo GIF here to show the interactive
 embedding map.
 
 ``` md
-## Project Screenshot
+## Screenshot
+![Chatbot running in the terminal](https://github.com/manojgk0210-hue/Learning-AI-from-scratch/blob/main/Day-04/1229.png)
 
-![Day 04 - 3D Embedding Map](https://raw.githubusercontent.com/manojgk0210-hue/Learning-AI-from-scratch/refs/heads/main/Day-04/1229.png)
 ```
 
 Replace the example path above with the actual screenshot path in your
