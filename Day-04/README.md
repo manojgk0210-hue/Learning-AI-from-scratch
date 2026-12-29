@@ -134,7 +134,7 @@ embedding map.
 
 ``` md
 ## Screenshot
-![Chatbot running in the terminal](https://github.com/manojgk0210-hue/Learning-AI-from-scratch/blob/main/Day-04/1229.png)
+![Day 04 - 3D Embedding Map](https://raw.githubusercontent.com/manojgk0210-hue/Learning-AI-from-scratch/main/Day-04/1229.png)
 
 ```
 
