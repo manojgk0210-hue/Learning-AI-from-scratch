@@ -133,7 +133,7 @@ Add screenshots or a short demo GIF here to show the interactive
 embedding map.
 
 ``` md
-![Interactive embedding map](screenshots/embedding-map.png)
+![Interactive embedding map](1229.png)
 ```
 
 Replace the example path above with the actual screenshot path in your
