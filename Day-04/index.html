@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Embedding Map</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #0b0f1a; color: #eee; font-family: Arial, sans-serif; }
+    #panel {
+      position: absolute; top: 12px; left: 12px; width: 300px; z-index: 2;
+      background: rgba(0, 0, 0, 0.7); padding: 14px; border-radius: 10px;
+    }
+    h1 { font-size: 18px; margin: 0 0 10px; }
+    input {
+      width: 100%; padding: 8px; box-sizing: border-box; border-radius: 6px;
+      border: 1px solid #334; background: #151b2b; color: #fff; font-size: 15px;
+    }
+    .row { display: flex; gap: 8px; margin-top: 8px; }
+    button {
+      flex: 1; padding: 8px; border: 0; border-radius: 6px;
+      background: #2b6cb0; color: #fff; font-size: 14px; cursor: pointer;
+    }
+    button.alt { background: #b7791f; }
+    button:disabled { opacity: 0.5; cursor: wait; }
+    #info { margin-top: 10px; font-size: 14px; line-height: 1.5; min-height: 40px; }
+    .legend { margin-top: 8px; font-size: 12px; }
+    .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; }
+    .legend span { margin-right: 10px; }
+    .hint { color: #889; font-size: 12px; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <div id="panel">
+    <h1>Embedding Map</h1>
+    <input id="sentence" placeholder="Type a sentence, e.g. how are you today">
+    <div class="row">
+      <button id="addBtn">Add</button>
+      <button id="predictBtn" class="alt">Predict next</button>
+    </div>
+    <div id="info">Loading...</div>
+    <div class="legend">
+      <span><i class="dot" style="background:#4a90e2"></i>word</span>
+      <span><i class="dot" style="background:#ff9f43"></i>predicted</span>
+      <span><i class="dot" style="background:#ffcc00"></i>selected</span>
+    </div>
+    <div class="hint">Drag to rotate, scroll to zoom, click a word for details. Green arrows follow your sentences.</div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <script>
+    const COLORS = { word: 0x4a90e2, predicted: 0xff9f43, selected: 0xffcc00 };
+
+    // Scene
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 2000);
+    camera.position.set(0, 0, 260);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(devicePixelRatio);
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new THREE.OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    scene.add(new THREE.AmbientLight(0xffffff, 0.8));
+
+    const group = new THREE.Group();
+    scene.add(group);
+
+    let view = { nodes: [], links: [], chain: [] };
+    let meshes = [];
+    let selected = null;
+
+    const info = document.getElementById("info");
+    const sentenceBox = document.getElementById("sentence");
+    const addBtn = document.getElementById("addBtn");
+    const predictBtn = document.getElementById("predictBtn");
+
+    function esc(text) {
+      return String(text).replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function makeLabel(text, color) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 256; canvas.height = 64;
+      const ctx = canvas.getContext("2d");
+      ctx.font = "bold 36px Arial";
+      ctx.fillStyle = color;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(text, 128, 32);
+      const sprite = new THREE.Sprite(
+        new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true })
+      );
+      sprite.scale.set(28, 7, 1);
+      return sprite;
+    }
+
+    function addLine(a, b, color, opacity) {
+      const geo = new THREE.BufferGeometry().setFromPoints([
+        meshes[a].position.clone(), meshes[b].position.clone(),
+      ]);
+      group.add(new THREE.Line(geo, new THREE.LineBasicMaterial({
+        color, transparent: true, opacity,
+      })));
+    }
+
+    function addArrow(a, b) {
+      const from = meshes[a].position, to = meshes[b].position;
+      const dir = new THREE.Vector3().subVectors(to, from);
+      if (dir.length() === 0) return;
+      dir.normalize();
+      const cone = new THREE.Mesh(
+        new THREE.ConeGeometry(1.4, 4, 8),
+        new THREE.MeshBasicMaterial({ color: 0x3ddc84 })
+      );
+      cone.position.copy(to).addScaledVector(dir, -4);
+      cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir);
+      group.add(cone);
+    }
+
+    function render(data) {
+      view = data;
+      while (group.children.length) group.remove(group.children[0]);
+      meshes = [];
+      selected = null;
+
+      data.nodes.forEach(n => {
+        const isPredicted = n.kind === "predicted";
+        const mesh = new THREE.Mesh(
+          new THREE.SphereGeometry(2.5, 16, 16),
+          new THREE.MeshBasicMaterial({ color: isPredicted ? COLORS.predicted : COLORS.word })
+        );
+        mesh.position.set(n.x, n.y, n.z);
+        mesh.userData.index = meshes.length;
+        group.add(mesh);
+        meshes.push(mesh);
+
+        const label = makeLabel(n.word, isPredicted ? "#ffd1a1" : "#ffffff");
+        label.position.set(n.x, n.y + 5, n.z);
+        group.add(label);
+      });
+
+      data.links.forEach(([a, b]) => addLine(a, b, 0x2a3550, 0.6));
+      data.chain.forEach(([a, b]) => {
+        addLine(a, b, 0x3ddc84, 1);
+        addArrow(a, b);
+      });
+    }
+
+    function selectNode(i) {
+      selected = i;
+      meshes.forEach((m, idx) => {
+        const predicted = view.nodes[idx].kind === "predicted";
+        m.material.color.setHex(
+          idx === i ? COLORS.selected : (predicted ? COLORS.predicted : COLORS.word)
+        );
+      });
+
+      const word = view.nodes[i].word;
+      const names = list => list.map(j => view.nodes[j].word).join(", ") || "-";
+      const related = view.links.filter(([a, b]) => a === i || b === i)
+        .map(([a, b]) => (a === i ? b : a));
+      const before = view.chain.filter(([, b]) => b === i).map(([a]) => a);
+      const after = view.chain.filter(([a]) => a === i).map(([, b]) => b);
+
+      info.innerHTML =
+        `<b>${esc(word)}</b><br>` +
+        `Before: ${esc(names(before))}<br>` +
+        `After: ${esc(names(after))}<br>` +
+        `Related: ${esc(names(related))}`;
+    }
+
+    async function post(url, body) {
+      const r = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || r.statusText);
+      return data;
+    }
+
+    function setBusy(busy) {
+      addBtn.disabled = busy;
+      predictBtn.disabled = busy;
+    }
+
+    async function run(task) {
+      setBusy(true);
+      try {
+        await task();
+      } catch (error) {
+        info.textContent = "Error: " + error.message;
+      } finally {
+        setBusy(false);
+      }
+    }
+
+    addBtn.addEventListener("click", () => {
+      const sentence = sentenceBox.value.trim();
+      if (!sentence) return;
+      run(async () => {
+        const data = await post("/add", { sentence });
+        render(data);
+        info.textContent = `Added: "${sentence}" (${data.nodes.length} words on the map)`;
+      });
+    });
+
+    predictBtn.addEventListener("click", () => {
+      const sentence = sentenceBox.value.trim();
+      if (!sentence) return;
+      run(async () => {
+        const data = await post("/predict", { sentence });
+        render(data);
+        info.innerHTML = `Predicted next: <b>${esc(data.predicted.join(", ") || "nothing")}</b>`;
+      });
+    });
+
+    sentenceBox.addEventListener("keydown", e => {
+      if (e.key === "Enter") addBtn.click();
+    });
+
+    renderer.domElement.addEventListener("click", e => {
+      const raycaster = new THREE.Raycaster();
+      const mouse = new THREE.Vector2(
+        (e.clientX / innerWidth) * 2 - 1,
+        -(e.clientY / innerHeight) * 2 + 1
+      );
+      raycaster.setFromCamera(mouse, camera);
+      const hits = raycaster.intersectObjects(meshes);
+      if (hits.length) selectNode(hits[0].object.userData.index);
+    });
+
+    window.addEventListener("resize", () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    // Load whatever graph.json already holds
+    fetch("/graph")
+      .then(r => r.json())
+      .then(data => {
+        render(data);
+        info.textContent = `${data.nodes.length} words on the map. Type a sentence and press Add.`;
+      })
+      .catch(() => {
+        info.textContent = "Could not reach the server. Run python server.py and open http://localhost:5000";
+      });
+  </script>
+</body>
+</html>
