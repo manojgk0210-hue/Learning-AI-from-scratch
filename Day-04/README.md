@@ -133,7 +133,9 @@ Add screenshots or a short demo GIF here to show the interactive
 embedding map.
 
 ``` md
-![Day 04 - 3D Embedding Map](1229.png)
+## Project Screenshot
+
+![Day 04 - 3D Embedding Map](./1229.png)
 ```
 
 Replace the example path above with the actual screenshot path in your
