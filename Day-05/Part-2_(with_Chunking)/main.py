@@ -18,7 +18,7 @@ from pathlib import Path
 
 from pypdf import PdfReader
 
-PDF_FOLDER = Path("../Part-0/by-topic")   # every PDF in this folder is chunked (by-topic lives in Part-0)
+PDF_FOLDER = Path("by-topic")   # every PDF in this folder is chunked (by-topic lives in Part-0)
 
 CHUNK_WORDS = 150      # words in each chunk
 OVERLAP_WORDS = 20     # words shared between neighbouring chunks

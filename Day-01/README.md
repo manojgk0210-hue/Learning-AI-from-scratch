@@ -1,6 +1,10 @@
-# Day 01: Connecting to a Free AI API (Gemini) and Building a Chatbot
+# Day 01: Build Your First AI Chatbot with Python and the Gemini API (Free)
 
-Welcome to Day 01 of my **Learning AI from Scratch** series. In this project, I connect to Google's Gemini API for free, send a request, read the response, and build a simple terminal chatbot that remembers the conversation.
+**Learn AI from scratch in Python:** Day 01 of the free **Learning AI from Scratch** series. In this beginner tutorial you connect to Google's free Gemini API, send your first request to a Large Language Model (LLM), read the response, and build a simple terminal chatbot in Python that remembers the conversation.
+
+**Topics covered:** Python chatbot, Gemini API tutorial, AI API key, `.env` file, Python virtual environment, LLM basics, chat history, Google AI Studio, beginner AI project.
+
+**Series:** [Learning AI from Scratch](../README.md) | **Previous:** none | **Next:** [Day 02: Streaming, System Prompts and Images](../Day-02/README.md)
 
 ## What You'll Learn
 

@@ -1,4 +1,10 @@
-# Day 04: Understanding AI Embeddings with 3D Visualization
+# Day 04: AI Embeddings Explained with an Interactive 3D Visualization (Python, Gemini)
+
+**Learn AI embeddings from scratch:** Day 04 of the free **Learning AI from Scratch** series. Turn words into numerical vectors with a Gemini embedding model and explore them on an interactive 3D embedding map in your browser. Beginner-friendly, with Python and Flask.
+
+**Topics covered:** AI embeddings explained, text embeddings, vector space, word vectors, 3D embedding visualization, PCA, next-word prediction, semantic search basics, Flask web app, Gemini embedding API.
+
+**Series:** [Learning AI from Scratch](../README.md) | **Previous:** [Day 03](../Day-03/README.md) | **Next:** [Day 05: Chunking and Embedding PDFs](../Day-05/README.md)
 
 A hands-on learning project that explores how AI represents text as
 numerical vectors and how those representations can be visualized in a
@@ -104,9 +110,26 @@ activate the Python environment you use for it. Then install the
 dependencies listed by your project and start the application using its
 actual entry-point file.
 
-The exact install and start commands depend on the files in your
-repository. Update this section with those commands once you confirm the
-entry point and dependency file (for example, `requirements.txt`).
+## Running the Project
+
+```bash
+# from the Day-04 folder, with your virtual environment active
+pip install flask numpy google-genai python-dotenv
+```
+
+Create a `.env` file in `Day-04` with your `GEMINI_API_KEY` and, optionally, `MODEL` and `EMBED_MODEL`. Then start the web server:
+
+```bash
+python server.py
+```
+
+Open `http://127.0.0.1:5000` in your browser. `server.py` serves `index.html` and exposes the `/add`, `/predict` and `/graph` endpoints.
+
+Other files in this folder:
+
+- `index.py`: reads a PDF, splits it into chunks and builds a JSON index with embeddings (`chunks.json`). It is the groundwork for the later RAG days.
+- `test.py`: a quick check that prints how many dimensions an embedding has.
+- `embeddings.json`, `graph.json`, `chunks.json`: data files the project saves.
 
 ## What I Learned
 

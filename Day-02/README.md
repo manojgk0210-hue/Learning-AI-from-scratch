@@ -1,6 +1,12 @@
-# Day 02: Making the Chatbot Smarter (Streaming, System Prompts, History, and Images)
+# Day 02: Python AI Chatbot with Streaming, System Prompts, Chat History and Image Input (Gemini API)
 
-Welcome to Day 02 of my **Learning AI from Scratch** series. In Day 01 we built a simple chatbot that could reply to text. In Day 02 we upgrade it: answers now stream word by word, the bot has a personality through a system prompt, the conversation is saved to a file, old messages are trimmed, and the bot can look at images. We also track how many tokens each turn uses.
+**Learn AI from scratch in Python:** Day 02 of the free **Learning AI from Scratch** series. Build a smarter Gemini chatbot with streaming responses, system prompts, saved chat history (JSON), temperature control, token counting and multimodal image input.
+
+**Topics covered:** streaming LLM responses, system prompt, temperature, max tokens, chat history JSON, multimodal AI, Gemini image understanding, token usage.
+
+**Series:** [Learning AI from Scratch](../README.md) | **Previous:** [Day 01](../Day-01/README.md) | **Next:** [Day 03: Chat with a PDF](../Day-03/README.md)
+
+Welcome to Day 02. In Day 01 we built a simple chatbot that could reply to text. In Day 02 we upgrade it: answers now stream word by word, the bot has a personality through a system prompt, the conversation is saved to a file, old messages are trimmed, and the bot can look at images. We also track how many tokens each turn uses.
 
 ## What You'll Learn
 

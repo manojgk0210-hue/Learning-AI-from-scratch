@@ -1,8 +1,14 @@
-# Day 03: Chat with a Local PDF (Whole-Document Approach)
+# Day 03: Chat with a PDF using Python and Gemini (Whole-Document Approach, No RAG Yet)
+
+**Learn AI from scratch in Python:** Day 03 of the free **Learning AI from Scratch** series. Send a whole PDF to the Gemini API and ask questions about it. You will see why this simple approach works for one question but breaks down for follow-ups, which sets up RAG in Day 04.
+
+**Topics covered:** chat with PDF Python, PDF to Gemini, multimodal PDF input, context window, token cost, conversation memory limits, why RAG is needed.
+
+**Series:** [Learning AI from Scratch](../README.md) | **Previous:** [Day 02](../Day-02/README.md) | **Next:** [Day 04: Embeddings and 3D Visualization](../Day-04/README.md)
 
 In Day 02, the chatbot could read text we typed and images we attached. In Day 03, it reads a PDF from our own computer. The `/file` command sends the whole PDF to Gemini together with our question. Gemini reads the pages and answers from them.
 
-The important lesson: the PDF is only read for the question it was attached to. Follow-up questions don't have the document. Day 04 fixes this with RAG.
+The important lesson: the PDF is only read for the question it was attached to. Follow-up questions don't have the document. Later days fix this with RAG (chunking and embeddings in Day 04 and Day 05, local RAG in Day 07).
 
 ## What You'll Learn
 
@@ -159,7 +165,7 @@ Compare the token count with Test 1. The whole book is still sent, even though t
 
 ## What's Next
 
-Day 04 covers **RAG**: chunking the PDF, creating embeddings, and retrieving only the relevant chunks for each question. The document is processed once and searched every time.
+Later days cover **RAG**: chunking the PDF, creating embeddings, and retrieving only the relevant chunks for each question. The document is processed once and searched every time (see Day 04, Day 05 and Day 07).
 
 ---
 

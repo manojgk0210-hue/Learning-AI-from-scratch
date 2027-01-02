@@ -21,7 +21,7 @@ from pypdf import PdfReader
 from google.genai import types
 
 EMBED_MODEL = os.getenv("EMBED_MODEL") or "gemini-embedding-001"
-PDF_FOLDER = Path("../Part-0/by-topic")
+PDF_FOLDER = Path("by-topic")
 STORE_FILE = "vector_store.json"
 
 CHUNK_WORDS = 300

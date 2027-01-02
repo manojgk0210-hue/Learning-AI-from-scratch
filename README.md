@@ -1,10 +1,24 @@
-# Learning AI From Scratch
+# Learning AI From Scratch: Free Python AI Tutorial Series (Gemini, Ollama, RAG, MCP, AI Agents)
 
-Welcome to **Learning AI From Scratch**!
+**Learn AI from scratch with Python.** This free, hands-on repository teaches Artificial Intelligence step by step, from your very first API call to building a local RAG chatbot. Every day has a working Python project, a beginner-friendly README, and setup instructions you can follow on Windows, macOS or Linux.
 
-This repository is dedicated to learning Artificial Intelligence through practical, hands-on projects. The goal of this series is to start with the fundamentals and gradually build real-world AI applications using Python, APIs, LLMs, vector databases, RAG, MCP and AI agents.
+**Keywords:** learn AI from scratch, AI tutorial for beginners, Python AI projects, Gemini API tutorial, OpenAI API Python, build AI chatbot Python, chat with PDF, RAG tutorial, embeddings explained, vector database, ChromaDB, Ollama tutorial, run LLM locally, Llama 3.2, MCP server tutorial, Model Context Protocol, AI agents tutorial, LangChain, LangGraph, Streamlit AI app.
 
-We will not just learn the theory. We will build projects, understand how things work internally, write code and experiment with different AI technologies.
+---
+
+## Start Here
+
+| Day | Project | What you build | Key topics |
+| --- | --- | --- | --- |
+| [Day 01](Day-01/README.md) | First AI chatbot | Terminal chatbot with the free Gemini API | API keys, `.env`, LLM basics, chat history |
+| [Day 02](Day-02/README.md) | Smarter chatbot | Streaming chatbot with system prompts and image input | Streaming, system prompt, temperature, tokens |
+| [Day 03](Day-03/README.md) | Chat with a PDF | Ask questions about a whole PDF | Multimodal input, context window, why RAG is needed |
+| [Day 04](Day-04/README.md) | Embeddings explained | Interactive 3D embedding map in the browser | Embeddings, vector space, PCA, Flask |
+| [Day 05](Day-05/README.md) | Chunking and vector store | Three-part PDF RAG project on DevOps notes | Chunking, overlap, Gemini embeddings, cosine similarity |
+| [Day 06](Day-06/README.md) | Local AI chatbot | Chatbot running Llama 3.2 on your own computer with Ollama | Run LLM locally, Ollama Python, offline AI |
+| [Day 07](Day-07/README.md) | Local RAG app | Chat with your PDFs offline, with a Streamlit web UI | Local RAG, nomic-embed-text, retrieval evaluation |
+
+Day 08 (custom MCP server) is in progress, and more days will be added.
 
 ## What Are We Going to Learn?
 
@@ -21,7 +35,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Chatting with AI directly from the VS Code terminal.
 - Understanding prompts, responses and conversation history.
 
-**Project:** Build a basic AI chatbot using Python and an AI API.
+**Project:** Build a basic AI chatbot using Python and an AI API. (Days 01 to 03)
 
 ### Phase 2: Working with Documents and AI (RAG)
 
@@ -35,7 +49,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Connecting retrieved information with an LLM.
 - Building a chatbot that answers questions based on our own PDF documents.
 
-**Project:** Build a PDF Chatbot that answers questions using your own documents.
+**Project:** Build a PDF Chatbot that answers questions using your own documents. (Days 04 to 05)
 
 ### Phase 3: Local LLMs and Ollama
 
@@ -50,7 +64,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Creating our own API-based interface for local AI models.
 - Building a ChatGPT-like application using locally running LLMs.
 
-**Project:** Build a local AI chatbot using Ollama and Python.
+**Project:** Build a local AI chatbot using Ollama and Python. (Days 06 to 07)
 
 ### Phase 4: Building Custom MCP Servers
 
@@ -64,7 +78,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Integrating external tools and services with AI assistants.
 - Understanding how AI models interact with external tools.
 
-**Project:** Build and connect your own custom MCP server.
+**Project:** Build and connect your own custom MCP server. (Day 08, in progress)
 
 ### Phase 5: AI Agents and Agentic Workflows
 
@@ -78,7 +92,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Building AI agents that can perform tasks using tools.
 - Connecting APIs, MCP servers and LLMs in agentic applications.
 
-**Project:** Build an AI agent that can understand requests and perform tasks using tools.
+**Project:** Build an AI agent that can understand requests and perform tasks using tools. (Planned)
 
 ### Phase 6: Real-World AI Applications
 
@@ -91,7 +105,7 @@ This series starts from the absolute basics and gradually moves towards building
 - Working with Docker and deployment fundamentals.
 - Exploring real-world use cases of AI automation.
 
-**Project:** Build and deploy an end-to-end AI-powered application.
+**Project:** Build and deploy an end-to-end AI-powered application. (Planned)
 
 ---
 
@@ -103,14 +117,15 @@ Throughout this series, we will explore and work with:
 |---|---|
 | Programming | Python |
 | AI Providers | Google Gemini, OpenAI |
-| Local LLMs | Ollama, Llama and other open models |
+| Local LLMs | Ollama, Llama 3.2 and other open models |
 | APIs | REST APIs, API Authentication |
-| Documents | PDF Processing |
-| Embeddings | Text Embeddings |
-| Vector Databases | ChromaDB and other vector databases |
-| AI Architecture | RAG |
-| AI Integration | MCP |
+| Documents | PDF Processing (pypdf) |
+| Embeddings | Gemini embeddings, nomic-embed-text |
+| Vector Databases | JSON vector store, ChromaDB and other vector databases |
+| AI Architecture | RAG (Retrieval-Augmented Generation) |
+| AI Integration | MCP (Model Context Protocol) |
 | AI Frameworks | LangChain, LangGraph |
+| Web UI | Flask, Streamlit |
 | Development | VS Code, Git, GitHub |
 | Deployment | Docker and APIs |
 
@@ -130,30 +145,28 @@ Every episode will focus on practical implementation.
 ## Repository Structure
 
 ```text
-learning-ai-from-scratch/
+Learning-AI-from-scratch/
 │
 ├── README.md
 │
-├── day-01-first-ai-chat-with-python/
-│
-├── day-02-prompt-engineering/
-│
-├── day-03-working-with-llms/
-│
-├── day-04-pdf-processing/
-│
-├── day-05-embeddings-and-vector-databases/
-│
-├── day-06-building-a-rag-chatbot/
-│
-├── day-07-local-llms-with-ollama/
-│
-├── day-08-building-custom-mcp-server/
-│
-└── day-09-introduction-to-ai-agents/
+├── Day-01/   First AI chatbot (Gemini API)
+├── Day-02/   Streaming, system prompts, images (Gemini API)
+├── Day-03/   Chat with a PDF (Gemini API)
+├── Day-04/   Embeddings and 3D visualization (Flask)
+├── Day-05/   PDF chunking and vector store (3 parts)
+├── Day-06/   Local chatbot with Ollama
+├── Day-07/   Local RAG app with Ollama and Streamlit
+└── Day-08/   Custom MCP server (in progress)
 ```
 
-Each folder contains the source code, project explanation, installation instructions and steps to run the application.
+Each day folder contains the source code, a project explanation, installation instructions and steps to run the application. Do not commit `.env` files or `venv/` folders; the `.gitignore` in this repository already excludes them.
+
+## Prerequisites
+
+- Python 3.10 or newer (Day 01 and 02 instructions use Python 3.13)
+- A free [Gemini API key](https://aistudio.google.com/) for Days 01 to 05
+- [Ollama](https://ollama.com/) for Days 06 and 07
+- Git and VS Code (recommended)
 
 ## Who Can Follow This Series?
 
@@ -164,6 +177,20 @@ Each folder contains the source code, project explanation, installation instruct
 - Anyone interested in building practical AI applications.
 
 Basic Python knowledge will be helpful. We will explain the AI concepts step by step.
+
+## Frequently Asked Questions
+
+**Do I need to pay to learn AI with this series?**
+No. Days 01 to 05 use the free tier of the Gemini API. Days 06 and 07 run entirely on your computer with Ollama.
+
+**Can I learn AI from scratch without a machine learning background?**
+Yes. Each day starts with the concept in plain language, then moves to code.
+
+**What is RAG, and where do I learn it?**
+RAG (Retrieval-Augmented Generation) lets an AI answer from your own documents. You build it step by step in Day 03 (the problem), Day 05 (chunking and embeddings) and Day 07 (a complete local app).
+
+**Can I run an AI chatbot without an internet connection or API key?**
+Yes. See [Day 06](Day-06/README.md) and [Day 07](Day-07/README.md) for Ollama-based projects.
 
 ## Follow the Series
 

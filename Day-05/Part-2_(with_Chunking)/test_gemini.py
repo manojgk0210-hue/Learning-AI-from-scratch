@@ -35,7 +35,7 @@ def meaningful_words(text):
 load_dotenv()
 
 MODEL = os.getenv("MODEL") or "gemini-2.5-flash"
-TOP_K = 3
+TOP_K = 5
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
